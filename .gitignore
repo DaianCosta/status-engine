@@ -1,0 +1,153 @@
+# =========================
+
+# Build results
+
+# =========================
+
+bin/
+obj/
+out/
+publish/
+
+# =========================
+
+# Visual Studio
+
+# =========================
+
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# =========================
+
+# Rider
+
+# =========================
+
+.idea/
+*.sln.iml
+
+# =========================
+
+# VS Code
+
+# =========================
+
+.vscode/
+
+# =========================
+
+# Logs
+
+# =========================
+
+*.log
+
+# =========================
+
+# OS files
+
+# =========================
+
+.DS_Store
+Thumbs.db
+
+# =========================
+
+# NuGet
+
+# =========================
+
+*.nupkg
+*.snupkg
+packages/
+.nuget/packages/
+
+# =========================
+
+# Test Results
+
+# =========================
+
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# =========================
+
+# Publish / Deployment
+
+# =========================
+
+*.publishsettings
+*.azurePubxml
+*.pubxml
+*.pubxml.user
+
+# =========================
+
+# Environment files
+
+# =========================
+
+.env
+.env.*
+appsettings.*.Local.json
+
+# =========================
+
+# Secrets
+
+# =========================
+
+secrets.json
+
+# =========================
+
+# Entity Framework
+
+# =========================
+
+Migrations/
+
+# =========================
+
+# Docker
+
+# =========================
+
+docker-compose.override.yml
+
+# =========================
+
+# Node (caso tenha frontend junto)
+
+# =========================
+
+node_modules/
+dist/
+build/
+
+# =========================
+
+# Coverage / tools
+
+# =========================
+
+coverage/
+*.lcov
+
+# =========================
+
+# Temporary files
+
+# =========================
+
+*.tmp
+*.temp
+*.bak
+*.swp
