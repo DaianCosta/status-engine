@@ -1,6 +1,0 @@
-@StatusEngine_HostAddress = http://localhost:5103
-
-GET {{StatusEngine_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

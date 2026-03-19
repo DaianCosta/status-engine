@@ -1,4 +1,4 @@
-﻿namespace StatusEngine.Application.UseCases.Notification
+﻿namespace StatusEngineApi.Application.UseCases.Notification
 {
     public class CreateNotificationCommand
     {

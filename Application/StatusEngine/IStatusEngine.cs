@@ -1,4 +1,4 @@
-﻿namespace StatusEngine.Application.StatusEngine
+﻿namespace StatusEngineApi.Application.StatusEngine
 {
     public interface IStatusEngine<T, TTransition>
     {

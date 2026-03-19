@@ -1,33 +1,34 @@
-﻿using StatusEngine.Application.StatusEngine;
-using StatusEngine.Domain;
+﻿using StatusEngineApi.Application.StatusEngine;
+using StatusEngineApi.Domain.Entities;
+using StatusEngineApi.Domain.Repositories;
 
-namespace StatusEngine.Application.UseCases.Notification
+namespace StatusEngineApi.Application.UseCases.Notification
 {
     public class CreateNotificationHandler
     {
-        private readonly IStatusEngine<Domain.Notification, NotificationTransition> _engine;
+        private readonly IStatusEngine<Domain.Entities.Notification, NotificationTransition> _engine;
         private readonly INotificationRepository _repo;
 
         public CreateNotificationHandler(
-            IStatusEngine<Domain.Notification, NotificationTransition> engine,
+            IStatusEngine<Domain.Entities.Notification, NotificationTransition> engine,
             INotificationRepository repo)
         {
             _engine = engine;
             _repo = repo;
         }
 
-        public async Task<Domain.Notification> Handle(CreateNotificationCommand cmd)
+        public async Task<Domain.Entities.Notification> Handle(CreateNotificationCommand cmd)
         {
-            var notification = new Domain.Notification
+            var notification = new Domain.Entities.Notification
             {
                 Protocolo = cmd.Protocolo,
                 DataOcorrencia = cmd.DataOcorrencia,
-                Status = NotificationStatus.Criado
+                Status = NotificationStatus.PreAvisoCriado
             };
 
             await _engine.ExecuteTransition(
                 notification,
-                NotificationTransition.Criar
+                NotificationTransition.CriarPreAviso
             );
 
             await _repo.Save(notification);

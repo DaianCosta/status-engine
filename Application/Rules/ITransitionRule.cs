@@ -1,4 +1,4 @@
-﻿namespace StatusEngine.Application.Rules
+﻿namespace StatusEngineApi.Application.Rules
 {
     public interface ITransitionRule<T, TTransition>
     {

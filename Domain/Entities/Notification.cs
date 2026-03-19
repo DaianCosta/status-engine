@@ -1,4 +1,4 @@
-﻿namespace StatusEngine.Domain
+﻿namespace StatusEngineApi.Domain.Entities
 {
     public enum NotificationStatus
     {
@@ -9,7 +9,8 @@
 
     public enum NotificationTransition
     {
-        CriarPreAviso
+        CriarPreAviso,
+        CriarPreAvisoComposition
     }
 
     public class Notification

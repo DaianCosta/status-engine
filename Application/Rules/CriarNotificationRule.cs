@@ -1,11 +1,11 @@
-﻿using StatusEngine.Domain;
+﻿using StatusEngineApi.Domain.Entities;
 
-namespace StatusEngine.Application.Rules
+namespace StatusEngineApi.Application.Rules
 {
     public class CriarNotificationRule
     : ITransitionRule<Notification, NotificationTransition>
     {
-        public NotificationTransition Transition => NotificationTransition.Criar;
+        public NotificationTransition Transition => NotificationTransition.CriarPreAviso;
 
         public Task ValidateAsync(Notification entity)
         {
@@ -20,7 +20,7 @@ namespace StatusEngine.Application.Rules
 
         public Task ApplyAsync(Notification entity)
         {
-            entity.Status = NotificationStatus.Valido;
+            entity.Status = NotificationStatus.PreAvisoValidado;
             entity.Id = Guid.NewGuid().ToString();
 
             return Task.CompletedTask;

@@ -1,6 +1,6 @@
-﻿using StatusEngine.Application.Rules;
+﻿using StatusEngineApi.Application.Rules;
 
-namespace StatusEngine.Application.StatusEngine
+namespace StatusEngineApi.Application.StatusEngine
 {
 
     public class StatusEngine<T, TTransition>

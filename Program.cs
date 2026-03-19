@@ -1,8 +1,11 @@
-using StatusEngine.Application.Rules;
-using StatusEngine.Application.StatusEngine;
-using StatusEngine.Application.UseCases.Notification;
-using StatusEngine.Domain;
-using StatusEngine.Infrastructure;
+
+using StatusEngineApi.Domain.Entities;
+using StatusEngineApi.Application.StatusEngine;
+using StatusEngineApi.Application.Rules;
+using StatusEngineApi.Application.UseCases.Notification;
+using StatusEngineApi.Infrastructure;
+using StatusEngineApi.Domain.Repositories;
+using StatusEngineApi.Application.Composition;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,16 +22,30 @@ builder.Services.AddScoped<
     StatusEngine<Notification, NotificationTransition>
 >();
 
+builder.Services.AddScoped<
+    IStatusEngine<NotificationComposition, NotificationTransition>,
+    StatusEngine<NotificationComposition, NotificationTransition>
+>();
+
 // Rules
 builder.Services.AddScoped<
     ITransitionRule<Notification, NotificationTransition>,
     CriarNotificationRule
 >();
+builder.Services.AddScoped<
+    ITransitionRule<NotificationComposition, NotificationTransition>,
+    ValidarNotificationCompositionRule
+
+>();
+
 
 // Repo
 builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+builder.Services.AddScoped<IClaimRepository, ClaimRepository>();
+builder.Services.AddScoped<IDocumentRepository, DocumentRepository>();
 
 builder.Services.AddScoped<CreateNotificationHandler>();
+builder.Services.AddScoped<CreateNotificationWithHandlerHandler>();
 
 var app = builder.Build();
 
